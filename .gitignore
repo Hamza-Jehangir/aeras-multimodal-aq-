@@ -1,0 +1,4 @@
+# Local datasets & environment
+.venv/
+data/raw/*
+data/processed/*
