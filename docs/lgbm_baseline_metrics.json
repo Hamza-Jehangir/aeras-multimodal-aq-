@@ -1,0 +1,62 @@
+{
+  "horizon_1d": {
+    "val_temporal_2025": {
+      "rmse": 11.684,
+      "mae": 7.138,
+      "r2": 0.872,
+      "exceedance_f1_37_5": 0.8788
+    },
+    "test_temporal_2026": {
+      "rmse": 12.17,
+      "mae": 7.269,
+      "r2": 0.8613,
+      "exceedance_f1_37_5": 0.8765
+    },
+    "holdout_spatial_unseen": {
+      "rmse": 6.64,
+      "mae": 4.522,
+      "r2": 0.8815,
+      "exceedance_f1_37_5": 0.8446
+    }
+  },
+  "horizon_3d": {
+    "val_temporal_2025": {
+      "rmse": 16.546,
+      "mae": 10.252,
+      "r2": 0.7403,
+      "exceedance_f1_37_5": 0.8319
+    },
+    "test_temporal_2026": {
+      "rmse": 17.1,
+      "mae": 10.201,
+      "r2": 0.7264,
+      "exceedance_f1_37_5": 0.833
+    },
+    "holdout_spatial_unseen": {
+      "rmse": 15.996,
+      "mae": 10.334,
+      "r2": 0.3139,
+      "exceedance_f1_37_5": 0.7095
+    }
+  },
+  "horizon_7d": {
+    "val_temporal_2025": {
+      "rmse": 18.245,
+      "mae": 11.37,
+      "r2": 0.6896,
+      "exceedance_f1_37_5": 0.8145
+    },
+    "test_temporal_2026": {
+      "rmse": 18.938,
+      "mae": 11.359,
+      "r2": 0.6682,
+      "exceedance_f1_37_5": 0.7985
+    },
+    "holdout_spatial_unseen": {
+      "rmse": 18.115,
+      "mae": 11.715,
+      "r2": 0.1215,
+      "exceedance_f1_37_5": 0.7341
+    }
+  }
+}

@@ -2,3 +2,18 @@
 .venv/
 data/raw/*
 data/processed/*
+# Python & testing caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data & trained model artifacts
+data/
+artifacts/
+*.joblib
+*.pt
+
+# Environments & secrets
+.venv/
+.env

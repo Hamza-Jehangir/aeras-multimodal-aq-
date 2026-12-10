@@ -5,15 +5,15 @@ date_range:
 cities:
   # South Asian Cluster (6)
   islamabad: {lat: 33.6844, lon: 73.0479, region: "south_asia", holdout: false}
-  lahore:    {lat: 31.5204, lon: 74.3587, region: "south_asia", holdout: false}
-  karachi:   {lat: 24.8607, lon: 67.0011, region: "south_asia", holdout: false}
-  delhi:     {lat: 28.6139, lon: 77.2090, region: "south_asia", holdout: false}
-  dhaka:     {lat: 23.8103, lon: 90.4125, region: "south_asia", holdout: false}
+  lahore: {lat: 31.5204, lon: 74.3587, region: "south_asia", holdout: false}
+  karachi: {lat: 24.8607, lon: 67.0011, region: "south_asia", holdout: false}
+  delhi: {lat: 28.6139, lon: 77.2090, region: "south_asia", holdout: false}
+  dhaka: {lat: 23.8103, lon: 90.4125, region: "south_asia", holdout: false}
   kathmandu: {lat: 27.7172, lon: 85.3240, region: "south_asia", holdout: true}
   # European Cluster (6)
-  milan:     {lat: 45.4642, lon: 9.1900,  region: "europe",     holdout: false}
-  warsaw:    {lat: 52.2297, lon: 21.0122, region: "europe",     holdout: false}
-  coimbra:   {lat: 40.2033, lon: -8.4103, region: "europe",     holdout: false}
-  vienna:    {lat: 48.2082, lon: 16.3738, region: "europe",     holdout: false}
-  stuttgart: {lat: 48.7758, lon: 9.1829,  region: "europe",     holdout: true}
-  athens:    {lat: 37.9838, lon: 23.7275, region: "europe",     holdout: false}
+  milan: {lat: 45.4642, lon: 9.1900,  region: "europe", holdout: false}
+  warsaw: {lat: 52.2297, lon: 21.0122, region: "europe", holdout: false}
+  coimbra: {lat: 40.2033, lon: -8.4103, region: "europe", holdout: false}
+  vienna: {lat: 48.2082, lon: 16.3738, region: "europe", holdout: false}
+  stuttgart: {lat: 48.7758, lon: 9.1829,  region: "europe", holdout: true}
+  athens: {lat: 37.9838, lon: 23.7275, region: "europe", holdout: false}
