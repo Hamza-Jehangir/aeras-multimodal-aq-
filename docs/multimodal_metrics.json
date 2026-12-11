@@ -1,0 +1,102 @@
+{
+  "conformal_calibration_alpha": 0.1,
+  "val_temporal_2025": {
+    "conformal_90": {
+      "target_coverage": 0.9,
+      "empirical_coverage": [
+        0.9003,
+        0.9003,
+        0.9003
+      ],
+      "mean_interval_width_ugm3": [
+        35.33,
+        43.11,
+        46.83
+      ]
+    },
+    "horizon_1d": {
+      "rmse": 13.435,
+      "mae": 8.239,
+      "r2": 0.8308,
+      "exceedance_f1_37_5": 0.861
+    },
+    "horizon_3d": {
+      "rmse": 16.547,
+      "mae": 10.193,
+      "r2": 0.7402,
+      "exceedance_f1_37_5": 0.8214
+    },
+    "horizon_7d": {
+      "rmse": 18.04,
+      "mae": 11.067,
+      "r2": 0.6965,
+      "exceedance_f1_37_5": 0.8072
+    }
+  },
+  "test_temporal_2026": {
+    "conformal_90": {
+      "target_coverage": 0.9,
+      "empirical_coverage": [
+        0.8973,
+        0.9024,
+        0.8991
+      ],
+      "mean_interval_width_ugm3": [
+        35.1,
+        42.74,
+        46.36
+      ]
+    },
+    "horizon_1d": {
+      "rmse": 14.285,
+      "mae": 8.326,
+      "r2": 0.8089,
+      "exceedance_f1_37_5": 0.8538
+    },
+    "horizon_3d": {
+      "rmse": 17.017,
+      "mae": 10.069,
+      "r2": 0.7291,
+      "exceedance_f1_37_5": 0.8106
+    },
+    "horizon_7d": {
+      "rmse": 18.556,
+      "mae": 10.909,
+      "r2": 0.6815,
+      "exceedance_f1_37_5": 0.7899
+    }
+  },
+  "holdout_spatial_unseen": {
+    "conformal_90": {
+      "target_coverage": 0.9,
+      "empirical_coverage": [
+        0.9125,
+        0.9422,
+        0.9458
+      ],
+      "mean_interval_width_ugm3": [
+        33.92,
+        40.85,
+        43.81
+      ]
+    },
+    "horizon_1d": {
+      "rmse": 11.233,
+      "mae": 7.079,
+      "r2": 0.663,
+      "exceedance_f1_37_5": 0.5699
+    },
+    "horizon_3d": {
+      "rmse": 11.619,
+      "mae": 7.492,
+      "r2": 0.6401,
+      "exceedance_f1_37_5": 0.5905
+    },
+    "horizon_7d": {
+      "rmse": 12.464,
+      "mae": 8.023,
+      "r2": 0.5865,
+      "exceedance_f1_37_5": 0.5053
+    }
+  }
+}
