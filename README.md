@@ -56,3 +56,6 @@ Aeras fuses two domain-specific encoders through a learned cross-modal gate (`Ae
                        │  • Calibrated on 2025 Validation Residuals  │
                        │  • Distribution-Free 90% Prediction Bands   │
                        └─────────────────────────────────────────────┘
+
+Project by:
+Hamza Faheem Jehangir
