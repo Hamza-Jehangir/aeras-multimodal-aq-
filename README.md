@@ -1,49 +1,58 @@
-# aeras-multimodal-aq
+# 🌍 Aeras: Multimodal Urban PM₂.₅ Forecasting & Uncertainty Calibration System
 
-[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-ee4c2c.svg)](https://pytorch.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-ONNX%20Serving-009688.svg)](https://fastapi.tiangolo.com/)
-[![Docker](https://img.shields.io/badge/Docker-Containerized-2496ed.svg)](https://www.docker.com/)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-ResNet18%20%2B%20Transformer-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![LightGBM](https://img.shields.io/badge/LightGBM-Physics%20Baseline-2E7D32)](https://lightgbm.readthedocs.io/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Interactive%20Dashboard-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Pytest](https://img.shields.io/badge/Tests-Pytest%20Verified-0A9EDC?logo=pytest&logoColor=white)](https://docs.pytest.org/)
 
-## 🎯 What This Project Achieves
-
-This project evolves retrospective statistical air quality research into an **end-to-end, multi-modal deep learning forecasting system** capable of predicting urban $\text{PM}_{2.5}$ concentrations at **$t+1$, $t+3$, and $t+7$ day horizons**.
-
-Specifically, the system achieves four core objectives:
-1. **Cross-Regional Generalization:** Models air quality dynamics across **12 climatically and topographically distinct cities** spanning South Asia (*Islamabad, Lahore, Karachi, Delhi, Dhaka, Kathmandu*) and Europe (*Milan, Warsaw, Coimbra, Vienna, Stuttgart, Athens*).
-2. **Multi-Modal Environmental Fusion:** Combines high-frequency meteorological and pollutant time-series with orbital remote sensing imagery to capture both short-term atmospheric dispersion and long-term urban land-use structure.
-3. **Calibrated Risk Quantification:** Replaces bare point estimates with **statistically calibrated 90% prediction intervals**, enabling decision-makers to evaluate worst-case pollution exceedance risk rather than average error alone.
-4. **Production-Ready MLOps:** Bridges the gap between research notebooks and deployable software through leak-free validation, experiment tracking, ONNX runtime optimization, and containerized REST inference.
+**Aeras** is an end-to-end, leak-free multimodal machine learning pipeline that forecasts **+1-day, +3-day, and +7-day urban fine particulate matter ($\text{PM}_{2.5}$)** across **12 South Asian and European cities** while providing distribution-free **90% Split Conformal prediction intervals** and physical feature attribution.
 
 ---
 
-## 🛠️ What I Built (Engineering Scope & Architecture)
+## 🎯 Problem & Motivation
 
-The repository is structured as a modular, four-layer machine learning system:
+Operational air-quality forecasting across rapidly urbanizing basins (such as the Indo-Gangetic Plain) and European urban valleys faces three core modeling challenges:
 
-### 1. Spatiotemporal Data Ingestion & Alignment
-* **Asynchronous Time-Series Pipeline:** Built an async Python client (`httpx`) to ingest historical daily meteorological variables (temperature, humidity, wind speed/direction, surface pressure, precipitation, boundary layer height) and atmospheric pollutants ($\text{PM}_{2.5}$, $\text{PM}_{10}$, $\text{NO}_2$, $\text{SO}_2$, $\text{CO}$, $\text{O}_3$) via the Open-Meteo Archive API, consolidated into compressed Parquet and DuckDB storage.
-* **Satellite Raster Extraction:** Extracted multi-band $64 \times 64$ orbital patches (Sentinel-2 optical/urban indices + Sentinel-5P aerosol data) via Google Earth Engine aligned to each city's bounding box.
-* **Physics-Informed Feature Engineering:** Decomposed wind vectors into orthogonal zonal ($u$) and meridional ($v$) components and computed atmospheric ventilation indices ($\text{wind speed} \times \text{boundary layer height}$) to capture winter temperature-inversion trapping.
-
-### 2. Leak-Free Validation & Tabular Benchmarking
-* **Two-Axis Evaluation Split:** Enforced strict **temporal holdout** (training on 2021–2024, calibrating on 2025, testing on 2026) alongside **zero-shot spatial holdout** (completely excluding *Kathmandu* and *Stuttgart* from training) to measure true out-of-distribution generalization.
-* **Baseline Modeling:** Trained and tuned multi-horizon `LightGBM` models with lagged and rolling statistical features to establish a rigorous tabular performance benchmark.
-
-### 3. Multi-Modal Deep Fusion, Uncertainty & Explainability
-* **Gated Fusion Network (`PyTorch`):** Designed a dual-branch neural architecture combining a **1D-CNN + Transformer Encoder** (processing 14-day multivariate weather/pollutant sequences) with a **ResNet-18 Spatial Encoder** (extracting land-use embeddings from satellite patches) via a learned gating mechanism.
-* **Split Conformal Prediction:** Implemented distribution-free conformal calibration on the 2025 validation set to generate finite-sample 90% prediction intervals across all forecast horizons.
-* **Model Interpretability:** Integrated `Captum` (Integrated Gradients) for temporal feature attribution and `Grad-CAM` overlays to visualize spatial zones driving high-pollution predictions.
-
-### 4. MLOps, Serving & Interactive Exploration
-* **Low-Latency Serving:** Tracked experiments in `MLflow`, exported the fused PyTorch graph to `ONNX` for `<25ms` CPU inference, and exposed `/predict`, `/explain`, and `/health` endpoints via `FastAPI` and `Pydantic`.
-* **CI/CD & Dashboarding:** Containerized the inference service with `Docker`, automated linting and schema/leakage unit tests via `GitHub Actions`, and built an interactive `Streamlit` dashboard for horizon forecasting and uncertainty exploration.
+1. **Multimodal Physics:** Daily $\text{PM}_{2.5}$ depends on both fast-evolving boundary-layer meteorology (thermal inversions, wind dispersion, wet deposition) and slow-evolving urban morphology (impervious built-up density vs. vegetative sinks).
+2. **Spatiotemporal Leakage:** Standard random cross-validation inflates accuracy by leaking future weather states, overlapping rolling windows, or future satellite imagery into training splits.
+3. **Unquantified Tail Risk:** Point forecasts alone fail public health decision-making during hazardous pollution episodes; decision-makers require calibrated prediction intervals with finite-sample coverage guarantees.
 
 ---
 
-## 📚 Key Technical & Research Learnings
+## 🏗️ System Architecture
 
-* **Preventing Spatiotemporal Data Leakage:** Standard random or $k$-fold cross-validation severely inflates environmental forecasting metrics due to temporal autocorrelation and spatial proximity. Designing strict chronological and unseen-city splits revealed how models actually perform under distribution shifts.
-* **Domain Physics Boosts Representation Learning:** Raw wind direction angles ($0^\circ$–$360^\circ$) introduce artificial boundary discontinuities; converting them into continuous $(u, v)$ vectors and modeling boundary-layer ventilation significantly improved multi-day inversion forecasts.
-* **Tabular vs. Multi-Modal Trade-Offs:** While gradient-boosted trees (`LightGBM`) are remarkably strong on short-term ($t+1$) autoregressive tabular lags, fusing spatial satellite context with temporal attention improves $t+3$ and $t+7$ horizon stability and zero-shot transfer to unseen cities.
-* **Uncertainty Matters More Than Point Accuracy in Environmental ML:** Implementing Split Conformal Prediction demonstrated how to wrap any black-box neural network with mathematically grounded coverage guarantees without retraining.
+Aeras fuses two domain-specific encoders through a learned cross-modal gate (`AerasNet`):
+
+```text
+┌───────────────────────────────────────────┐    ┌───────────────────────────────────────────┐
+│   14-Day Atmospheric & Physics Sequence   │    │  5-Band Sentinel-2 Patch (64×64, Causal)  │
+│  • Ventilation Coeff (Wind × BLH)         │    │  • Ch 0–2: Red, Green, Blue (RGB)         │
+│  • Hygroscopic Temp × Humidity Term       │    │  • Ch 3: Vegetation Index (NDVI)          │
+│  • Wet Deposition & Pressure Tendency     │    │  • Ch 4: Built-Up Index (NDBI)            │
+│  • Causal Pollutant Lags & Rolling Stats  │    │  • Strictly Prior Completed Quarter       │
+└─────────────────────┬─────────────────────┘    └─────────────────────┬─────────────────────┘
+                      │                                                │
+                      ▼                                                ▼
+┌───────────────────────────────────────────┐    ┌───────────────────────────────────────────┐
+│       Temporal Atmospheric Encoder        │    │      Multispectral Spatial Encoder        │
+│  • Linear Projection + LayerNorm + GELU   │    │  • Modified 5-Channel ResNet-18 Backbone  │
+│  • Sinusoidal Positional Encoding         │    │  • ImageNet RGB Pretrained + Mean Init    │
+│  • 2-Layer Transformer Encoder (4 Heads)  │    │  • 128-D Spatial Land-Use Embedding       │
+└─────────────────────┬─────────────────────┘    └─────────────────────┬─────────────────────┘
+                      │                                                │
+                      └───────────────────────┬────────────────────────┘
+                                              ▼
+                       ┌─────────────────────────────────────────────┐
+                       │       Cross-Modal Gated Fusion Head         │
+                       │  • Learned Gate g = σ(W · [z_temp, z_spat]) │
+                       │  • Non-Negative Softplus Multi-Horizon Out  │
+                       │  • +1d, +3d, and +7d PM₂.₅ Point Forecasts  │
+                       └──────────────────────┬──────────────────────┘
+                                              │
+                                              ▼
+                       ┌─────────────────────────────────────────────┐
+                       │      Split Conformal Uncertainty Layer      │
+                       │  • Calibrated on 2025 Validation Residuals  │
+                       │  • Distribution-Free 90% Prediction Bands   │
+                       └─────────────────────────────────────────────┘
